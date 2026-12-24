@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c18">
+  <meta name="description" content="Touchline — football scores, fixtures and stories from around the world.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23101c18'/%3E%3Ctext x='50' y='68' font-size='62' text-anchor='middle' fill='%23b9f36a'%3E⚽%3C/text%3E%3C/svg%3E">
+  <title>TOUCHLINE — Football without borders</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Touchline home"><span class="brand-mark">⚽</span><span>TOUCHLINE<small>FOOTBALL WITHOUT BORDERS</small></span></a>
+  <nav aria-label="Main navigation">
+    <button class="nav-btn active" data-view="scores">Scores</button>
+    <button class="nav-btn" data-view="news">News</button>
+    <button class="nav-btn" data-view="leagues">Leagues</button>
+    <button class="nav-btn" data-view="saved">My teams</button>
+  </nav>
+  <button id="installBtn" class="install-btn" hidden>Install app</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">THE WORLD GAME, IN ONE PLACE</p>
+      <h1>Never miss<br><em>a moment.</em></h1>
+      <p>Follow the fixtures, scores and stories that matter to you. Wherever you support from.</p>
+      <a class="cta" href="#match-centre">Explore match centre <span>↗</span></a>
+    </div>
+    <div class="hero-art" role="img" aria-label="Football stadium under floodlights">
+      <div class="pitch-lines"></div><div class="hero-ball">⚽</div>
+      <span class="hero-tag">ONE GAME. ONE WORLD.</span>
+    </div>
+  </section>
+
+  <section class="status-row">
+    <div><span class="pulse"></span><strong>FOOTBALL CENTRE</strong><small id="updatedAt">Ready when you are</small></div>
+    <span class="data-status" id="dataStatus">Checking data…</span>
+  </section>
+
+  <section id="match-centre" class="section">
+    <div class="section-heading">
+      <div><p class="eyebrow">MATCHDAY</p><h2>Fixtures & results</h2></div>
+      <button id="refreshBtn" class="text-btn">↻ Refresh</button>
+    </div>
+    <div class="filters">
+      <input id="searchInput" type="search" placeholder="Search teams or competitions…" aria-label="Search teams or competitions">
+      <select id="dateSelect" aria-label="Match date">
+        <option value="today">Today</option><option value="tomorrow">Tomorrow</option>
+      </select>
+      <select id="leagueSelect" aria-label="Competition">
+        <option value="">All competitions</option>
+        <option value="39">Premier League</option><option value="140">La Liga</option>
+        <option value="135">Serie A</option><option value="78">Bundesliga</option>
+        <option value="61">Ligue 1</option><option value="2">Champions League</option>
+      </select>
+    </div>
+    <div id="matchList" class="match-list" aria-live="polite">
+      <div class="empty-state"><span>⚽</span><h3>Getting the matchday ready</h3><p>Connect a football data API to show verified fixtures and scores here.</p></div>
+    </div>
+    <p class="fineprint" id="dataNote">Scores and fixtures will be labelled with their source and update time.</p>
+  </section>
+
+  <section class="section feature-grid">
+    <article class="feature-card feature-dark"><span class="feature-icon">◉</span><p class="eyebrow">FOLLOW YOUR CLUB</p><h3>Your teams.<br>Your football.</h3><p>Save clubs and keep your favourites close.</p><button class="light-btn" data-view="saved">Choose teams →</button></article>
+    <article class="feature-card"><span class="feature-icon">▤</span><p class="eyebrow">THE BIG PICTURE</p><h3>Football stories<br>that move you.</h3><p>News, transfers and analysis from across the game.</p><button class="outline-btn" data-view="news">Explore news →</button></article>
+  </section>
+
+  <section id="secondaryView" class="section secondary-view" hidden></section>
+</main>
+<footer><a class="brand footer-brand" href="#"><span class="brand-mark">⚽</span><span>TOUCHLINE<small>FOOTBALL WITHOUT BORDERS</small></span></a><p>Independent football fan platform. Data availability depends on connected providers.</p><span>© <span id="year"></span> TOUCHLINE</span></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/app.js"></script>
+</body>
+</html>

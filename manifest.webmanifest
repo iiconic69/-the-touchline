@@ -1,0 +1,10 @@
+{
+  "name": "TOUCHLINE Football",
+  "short_name": "Touchline",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f7f2",
+  "theme_color": "#101c18",
+  "description": "Football scores, fixtures and stories from around the world.",
+  "icons": []
+}
